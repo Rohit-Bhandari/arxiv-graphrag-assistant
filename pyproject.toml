@@ -1,0 +1,9 @@
+[project]
+name = "arxiv-graphrag-assistant"
+version = "1.0.0"
+description = "GraphRAG question answering over CVPR papers from arXiv, with a local LLM"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

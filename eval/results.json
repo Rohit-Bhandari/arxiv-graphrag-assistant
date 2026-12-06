@@ -1,0 +1,295 @@
+{
+  "retrieval": {
+    "dense": {
+      "hit@1": 0.875,
+      "hit@6": 0.9,
+      "mrr": 0.8833333333333332,
+      "chunk_recall": 0.575,
+      "median_latency_s": 0.05047165000723908
+    },
+    "bm25": {
+      "hit@1": 0.975,
+      "hit@6": 1.0,
+      "mrr": 0.9875,
+      "chunk_recall": 0.9,
+      "median_latency_s": 0.033134450000943616
+    },
+    "hybrid": {
+      "hit@1": 0.9,
+      "hit@6": 1.0,
+      "mrr": 0.9258333333333333,
+      "chunk_recall": 0.75,
+      "median_latency_s": 0.05349265000404557
+    },
+    "hybrid_graph": {
+      "hit@1": 0.9,
+      "hit@6": 0.975,
+      "mrr": 0.9225,
+      "chunk_recall": 0.725,
+      "median_latency_s": 0.07036635000258684
+    },
+    "full": {
+      "hit@1": 1.0,
+      "hit@6": 1.0,
+      "mrr": 1.0,
+      "chunk_recall": 0.925,
+      "median_latency_s": 6.162782649997098
+    }
+  },
+  "answers": {
+    "full": {
+      "correct": 1.0,
+      "faithful": 1.0,
+      "cites_sources": 1.0,
+      "median_total_latency_s": 12.557
+    },
+    "dense": {
+      "correct": 0.8,
+      "faithful": 1.0,
+      "cites_sources": 1.0,
+      "median_total_latency_s": 7.203
+    }
+  },
+  "answer_records": [
+    {
+      "mode": "full",
+      "id": "q000",
+      "question": "What specific open challenge in autonomous driving does the Autopilot VQA benchmark address regarding accident understanding?",
+      "answer": "The **Autopilot VQA** benchmark addresses the open challenge of enabling autonomous driving systems to reason about safety-critical incidents beyond simple object detection or event classification [S1][S3]. Specifically, it targets the difficulty of interpreting complex traffic scenes where accidents arise from multiple interacting factors rather than single perception failures [S2].\n\nThe benchmark focuses on the need for models to:\n*   Reason about surrounding context and identify involved entities.\n*   Interpret road-user behavior and assess incident severity.\n*   Infer factors relevant to emergency response or preventive action.\n*   Utilize language-based information (e.g., police reports) to understand fault attribution and incident progression [S1][S2].\n\nUnlike benchmarks focused on routine driving, Autopilot VQA is designed to evaluate whether models can produce structured answers about safety-critical scenarios involving collisions, near-misses, and no-incident baselines, moving toward temporally grounded, safety-aware reasoning [S3].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q001",
+      "question": "How do existing multimodal document QA approaches differ in their encoding strategies, and what limitation do they share regarding generated answers?",
+      "answer": "Existing multimodal document QA approaches primarily differ in two encoding strategies. The first line of work utilizes **Page Encoding**, where each page is encoded as an image input to the Multimodal Large Language Model (MLLM) [S1]. The second line employs **Modality Encoding**, which feeds entire documents directly into an MLLM without a retrieval step, often constructing long-form grounded QA data over documents like academic papers and financial reports [S1].\n\nDespite these different strategies enabling multimodal document understanding, they share a significant limitation: the generated answers remain **text-only** [S1]. Consequently, existing methods fail to explicitly interleave cited visual elements (such as charts or figures) with supporting text within the long-form answer generation process [S1]. VinQA addresses this by equipping these encoding methods with a visual-element citation mechanism [S1].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q002",
+      "question": "How does the proposed split protocol prevent selection bias when comparing model evolution and final reporting?",
+      "answer": "The proposed split protocol prevents selection bias by utilizing an **internal frozen split** that is strictly group-preserving by video ID, ensuring all examples from the same underlying case remain in a single partition [S1][S3]. This design separates the data into three distinct subsets: an **evolution pool** (1,331 examples) for iterative search and milestone reevaluation, a **selection holdout** (665 examples) for choosing the final generation within each run, and an **independent final test** (855 examples) used solely for reporting [S2][S3].\n\nBy freezing this partition assignment and optimizing it to balance modality and answer-label distributions, the protocol avoids confounding method performance with selection bias that would occur if search and final reporting utilized the same visible pool [S1]. This separation allows researchers to determine whether a method is genuinely stronger or merely better at fitting intermediate selection signals [S1]. Consequently, comparisons between evolving methods and baselines are made under a documented protocol where all methods share the exact same split and evaluation pipeline [S1][S2].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q003",
+      "question": "How should epipolar error be interpreted given its sensitivity to interactions between pose components?",
+      "answer": "Based on the provided sources, **epipolar error** (specifically the epipolar-based uncertainty metric) is used as a geometric prior to estimate the uncertainty of predicted scene coordinates in the ACE-Zero framework [S2]. It leverages the fundamental constraint that a 3D point observed in one image must project onto the corresponding epipolar line in another image, given relative camera poses [S2].\n\nThe error is interpreted through a **combined confidence score** ($\\sigma_{ij}^t$), which acts as a weighted sum of two geometric error metrics: the epipolar error and an optical flow consistency error [S1]. The formula is defined as $\\sigma_{ij}^t = \\alpha_1 e_{epi} + \\alpha_2 e_{flow}$, where weights are set to $\\alpha_1 = 0.4$ and $\\alpha_2 = 0.6$ [S1].\n\nThis combined score allows the optimizer to account for varying reliability by down-weighting unreliable measurements (those with high error) during pose graph optimization [S2]. The framework posits that while epipolar constraints provide global geometric validation, optical flow offers local, image-driven evidence; together, they improve the robustness of uncertainty-aware pose graph optimization against outliers and noisy data [S1].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q004",
+      "question": "What are the primary limitations of diffusion-based and instruction-following editing methods despite their high-fidelity capabilities?",
+      "answer": "Despite enabling high-fidelity transformations, diffusion-based and instruction-following editing methods suffer from several key limitations [S1][S2]. First, they often exhibit **destructive regeneration**, where the original image structure is lost during the generation process rather than being preserved non-destructively [S1]. Second, these models struggle with **limited local attribute control** and fail to maintain fine-grained pixel-level consistency, particularly when handling small, densely packed text or specific branding elements like logos on product surfaces [S2][S4]. Third, they face **substantial computational overhead**, especially when relying on inversion techniques or complex sampling processes [S1]. Finally, even advanced unified Vision-Language Models (VLMs) and multi-billion parameter models optimized for text rendering continue to struggle with hallucinating text, distorting brand logos, and altering product geometry during edits [S2][S4]. These issues make current diffusion-based editors ill-suited for production settings requiring strict visual correctness, such as in advertising or e-commerce [S2].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q005",
+      "question": "Is it possible to achieve geometry scoring without using an instruction prompt or passing visual tokens through a language model?",
+      "answer": "Yes. According to the DB-3DME paper [S1][S2], both the instruction text and the language model forward pass are unnecessary for geometry scoring. The authors hypothesized that since the geometry criterion depends solely on the rendered mesh (not per-sample text), the vision encoder's features alone suffice. Experiments confirmed this: a linear head applied directly to the vision encoder output (bypassing the frozen language model entirely) outperformed settings where visual tokens were processed by the language model [S2]. Specifically, removing the language model raised the score on both Pearson and Exact-Match metrics across all tested models [S2]. The instruction can also be dropped without loss, as it carries no sample-specific information for this task [S2]. However, this finding is specific to image-only criteria like geometry; tasks requiring prompt adherence still need text-vision fusion [S2].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q006",
+      "question": "How does the proposed annotation pipeline handle comments that express implicit reactions or off-topic remarks to ensure accurate emotional intent labeling?",
+      "answer": "The Video2Reaction paper [S1] addresses implicit reactions and off-topic remarks through a **Two-stage Multi-agent Reaction Annotation Pipeline**. The first stage is critical for rephrasing comments; it interprets contextual meaning to reveal emotional intent that might otherwise be missed. For instance, a comment expressing disappointment about an actor not winning an award is rephased to reflect the underlying positive sentiment regarding the acting before labeling [S1]. The second stage then extracts reaction labels from these rephrased inputs. To ensure accuracy, the system employs an ensemble of three medium-sized LLMs using majority voting and filters out comments lacking discernible reactions [S3]. This approach contrasts with existing datasets that focus on perceived emotions rather than induced ones [S2]. The Cross-Modal Corroboration paper [S4] does not address comment annotation but instead uses behavioral priors to validate wildlife monitoring systems without manual labels.",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q007",
+      "question": "How are counterfactual pass executions categorized for evaluation purposes?",
+      "answer": "Counterfactual pass executions in the Monte Carlo Pass Search (MCPS) framework [S1][S3] are categorized into two distinct sets based on the magnitude of perturbations applied to the fitted observed kick parameters:\n\n1.  **Local Set:** This set consists of variants obtained by applying small perturbations around the fitted observed parameters. These are intended to represent execution noise or minor variations in how a specific pass is executed [S1][S3].\n2.  **Global Set:** This set comprises variants generated through larger perturbations, specifically designed to explore alternative strategic options from the same pre-pass state [S1][S3].\n\nFor each observed pass, both sets (along with the fitted observed pass itself) are simulated using a world model until the first meaningful ball interaction. The resulting trajectories are then scored using a Possession Value (PV) model to calculate execution surplus metrics, such as mean-difference surplus and percentile surplus, relative to these specific counterfactual distributions [S1][S2].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q008",
+      "question": "What unique characteristics distinguish this new benchmark from previous datasets in evaluating MLLMs on construction drawings?",
+      "answer": "DrawingVQA [S1] distinguishes itself from previous datasets primarily by utilizing \"Issued for Construction\" (IFC)–grade drawings, which reflect the high standards, complexity, and semantics encountered by practicing engineers, unlike prior benchmarks that often use simplified or schematic representations [S2]. While existing engineering benchmarks like MMMU or R-Bench focus on academic or declarative knowledge using natural images or exam-style questions, DrawingVQA targets practical skills involving deeply intertwined visual and textual information through symbolic diagrams and geometric relationships [S2].\n\nFurthermore, DrawingVQA introduces a dual-categorization framework that evaluates models across seven construction-engineering dimensions (e.g., Quantity Take-Off, Code Compliance) and four core MLLM capability dimensions (Visual Perception, Knowledge, Reasoning, OCR), explicitly mapping engineering workflows to AI reasoning competencies [S1]. It is the first benchmark to evaluate both open-source and proprietary MLLMs on IFC drawings at professional engineering levels. Unlike related works like VinQA [S5] which focus on long-form answer generation with visual citations, or AUTOPILOT-VQA [S6] focused on dashcam incidents, DrawingVQA specifically addresses the unique multimodal challenges of construction drawings, including cross-view spatial understanding and detail referencing essential for professional tasks [S2].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q009",
+      "question": "Can a model trained exclusively on high-fidelity synthetic data outperform those trained on existing real-world datasets when applied to real satellite imagery?",
+      "answer": "Yes. According to [S1], models trained exclusively on the proposed SatUnreal dataset achieve superior zero-shot transfer performance on real-world benchmarks (US3D, WHU-Stereo) compared to models trained on existing real-world datasets [S1]. The authors conclude that physically accurate synthetic data provides a more effective supervisory signal for learning geometric features than complex real-world observations in this context [S1].\n\nThis finding contrasts with the general observation in [S3] that while synthetic data has been effective for domains like autonomous driving, adapting it directly for satellite photogrammetry previously presented a structural challenge regarding orbital geometry. SatUnreal addresses this by using an Unreal Engine-based pipeline to replicate realistic satellite orbits and ensure spatio-temporal consistency, thereby overcoming previous limitations [S1][S3].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q010",
+      "question": "How does the VQ-VAE enable training-free editing capabilities in this method?",
+      "answer": "In EditSSC, the Vector-Quantized Autoencoder (VQ-VAE) enables training-free editing capabilities due to its discrete structure [S1]. Specifically, the VQ-VAE compresses 3D semantic occupancy scenes into compact 2D latent representations by reshaping voxel grids into Bird's Eye View (BEV) images and passing them through a quantization layer [S1][S2]. This process generates a spatial grid of discrete latent codes [S2]. The key mechanism for editing is the existence of class-to-code correspondences within this discrete codebook [S1]. Because the codebook maps specific semantic classes to fixed discrete tokens, users can perform in-painting and out-painting by directly swapping or manipulating these latent codes without requiring additional training or fine-tuning [S1]. This allows for direct manipulation of scene semantics via simple class substitutions.",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q011",
+      "question": "How does the memory bank diversity loss contribute to model performance in global feature modeling?",
+      "answer": "In MedFG-VQA [S1][S2], the memory bank diversity loss is essential because it contributes to the richness of representations captured within the memory bank. By minimizing off-diagonal similarities between memory vectors, this loss encourages them to remain diverse [S3]. This diversity underpins improvements in global feature modeling and cross-modal alignment [S1][S2]. Specifically, a larger memory size (up to 64) helps capture richer contextual representations, whereas excessive size introduces noise [S2]. The combined application of the Frequency Domain Memory Feature (FMF) module and Graph Attention for Cross-Modal Alignment (GACA), supported by this diverse memory bank, leads to significant performance gains in global structural perception and semantic interactions between images and text [S2]. In contrast, other papers like PSC-AVDN [S4] utilize structured spatial memory but do not explicitly detail a diversity loss mechanism for feature modeling in the same manner.",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q012",
+      "question": "How does the proposed method improve accuracy compared to RCME on benchmarks that include species absent during training?",
+      "answer": "The proposed method in [S1] improves average accuracy by more than 13% compared to RCME across all benchmarks, including those with species absent from the training set (e.g., Rare Species) [S1]. This improvement is attributed to a group-balance design and reduced conflicting supervision signals that mitigate category bias within mini-batches [S1]. Specifically, on the Rare Species benchmark, the hyperbolic variant of the proposed method achieves an average accuracy of 69.24%, significantly outperforming RCME's 54.59% [S2]. The gains are particularly large at deeper taxonomic levels (family, genus, species), where accuracy over RCME improves by 39.64% and 27.97%, respectively [S2]. Additionally, the method yields more hierarchically consistent predictions, maintaining stronger performance even when higher-level errors constrain subsequent predictions [S2].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q013",
+      "question": "How does the choice of initialization strategy affect convergence speed and final geometric accuracy when reconstructing a target object?",
+      "answer": "Based on the provided sources, the choice of initialization strategy significantly impacts both convergence speed and geometric accuracy in mesh reconstruction.\n\nIn **ExMesh** [S1][S2], using an unrelated spherical mesh with 1000 faces and random colors as initialization allows the full optimization pipeline to still reconstruct the target object. However, compared to a standard initialization strategy (which uses a coarse mesh), starting from an unrelated sphere requires **more iterations to converge** and results in **slightly lower final geometric accuracy** [S1]. The authors note that their method does not strictly depend on the initial mesh topology, but the quality is best when initialized with a relevant coarse shape rather than random noise [S2].\n\nIn contrast, **QUADify** [S4] employs a different approach: it continuously deforms an MLP SDF initialized to a sphere. Unlike random initialization, this allows for reusing orientation and position fields between iterations, though the text does not explicitly quantify the convergence speed or accuracy trade-off compared to other initializations in that specific context [S4].\n\nOther papers like **NOVA-GS** [S3] and **SatUnreal** [S5] discuss initialization challenges (e.g., SfM under low light) but do not provide direct comparisons of different initialization strategies regarding convergence speed and accuracy in the same manner as ExMesh.",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "full",
+      "id": "q014",
+      "question": "How are residual annotation errors in the cleaned VOC2012 dataset categorized after applying the detection pipeline?",
+      "answer": "In the cleaned VOC2012 dataset, residual annotation errors detected by the SimiFeat pipeline are manually inspected and categorized into five groups [S1]:\n\n1.  **Mislabel**: The assigned class label is incorrect while the box position is plausible.\n2.  **Badly located**: The bounding box fails to tightly enclose the object.\n3.  **Truncated or covered (but correct)**: The object is partially visible, yet the annotation remains valid.\n4.  **Correct**: The annotation is correct, and the object is clearly identifiable.\n5.  **Others**: Includes remaining cases such as empty boxes and unlisted objects that do not fit the previous categories [S1].\n\nThe study notes that despite quality control, residual errors persist, with most remaining detections corresponding to truncated or occluded objects [S1][S3]. Additionally, a significant portion of detected corruptions originated from the \"Don't Care\" class, which can introduce ambiguity difficult to distinguish from true labeling errors [S3].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q000",
+      "question": "What specific open challenge in autonomous driving does the Autopilot VQA benchmark address regarding accident understanding?",
+      "answer": "The AUTOPILOT-VQA benchmark addresses the challenge of evaluating whether current Vision-Language Models (VLMs) and Multimodal Large Language Models (MLLMs) can **reliably reason about safety-critical incidents** [S2]. Specifically, it targets the gap where models often fail to move beyond simple object recognition toward **temporally grounded, safety-aware reasoning** regarding real-world driving incidents and near-incidents [S2].\n\nThe benchmark explicitly focuses on understanding rare scenarios involving accidents, near-misses, and hazardous events that arise from multiple interacting factors rather than single perception failures [S3]. It requires systems to reason about surrounding context, identify involved entities, interpret road-user behavior, assess severity, and infer factors relevant to emergency response or preventive action [S3]. Unlike prior works that primarily emphasized event detection or treated accident type as an auxiliary label, AUTOPILOT-VQA demands answers to structured questions covering diverse safety-relevant categories such as weather, traffic environment, road layout, signage, involved entities, accident occurrence, impact location, and avoidability-related reasoning [S2][S3].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q001",
+      "question": "How do existing multimodal document QA approaches differ in their encoding strategies, and what limitation do they share regarding generated answers?",
+      "answer": "Existing multimodal document QA approaches primarily follow two lines of work with distinct encoding strategies [S1]. The first utilizes a **Page Encoding** strategy, where each page is encoded as an image input to the Multimodal Large Language Model (MLLM) [S1]. This method is employed by systems like VisRAG and VDocRAG [S1]. The second line employs **Modality Encoding**, which involves feeding entire documents directly into an MLLM without a retrieval step, often constructing long-form grounded QA data over documents like academic papers [S1].\n\nDespite these different strategies enabling multimodal document understanding, they share a significant limitation: the generated answers remain **text-only** [S1]. Consequently, existing approaches fail to explicitly interleave cited visual elements with supporting text within the generated long-form answers [S1]. VinQA addresses this by equipping both encoding methods with a visual-element citation mechanism [S1].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q002",
+      "question": "How does the proposed split protocol prevent selection bias when comparing model evolution and final reporting?",
+      "answer": "The proposed split protocol prevents selection bias by using an **internal frozen split** that is strictly separated into three distinct partitions: an **evolution pool**, a **selection holdout**, and an **independent final test set** [S1][S2]. This design ensures that search, model selection, and final reporting do not all draw from the same visible pool, which would otherwise confound empirical results with selection bias [S2].\n\nSpecifically, the split is **group-preserving by video ID**, meaning all examples derived from the same underlying case remain in a single partition to avoid case leakage [S2]. The protocol optimizes partition assignment to balance modality and answer-label distributions, making comparisons more interpretable than naive random partitions [S2]. By evaluating the selected generation only on the **independent final test set** after the evolution process is complete, the authors can determine if a method is genuinely stronger rather than simply better at fitting intermediate selection signals [S3]. This separation allows for distinct analysis of which strategies look promising during search versus whether they generalize to the frozen test split [S3].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q003",
+      "question": "How should epipolar error be interpreted given its sensitivity to interactions between pose components?",
+      "answer": "Based on the provided sources, epipolar error should be interpreted with caution regarding its sensitivity to pose inaccuracies. Specifically, errors in scene coordinates can lead to unstable reprojections, and inaccuracies in relative camera poses distort the essential matrix, resulting in misleading epipolar lines [S3]. Consequently, the epipolar-based uncertainty metric is often weakly sensitive to small pose perturbations; even when camera poses deviate from ground truth, the resulting epipolar residuals may remain low [S3]. This suggests that while the metric can indicate inconsistency, it may underrepresent uncertainty in ambiguous or noisy conditions and is not sufficiently discriminative on its own [S2][S3]. Therefore, relying solely on this global geometric prior is insufficient, particularly during early training stages or when depth predictions are noisy. To address these limitations, the authors propose combining epipolar geometry with a complementary optical flow-based metric that provides local, image-driven evidence robust to pose errors [S2][S3].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q004",
+      "question": "What are the primary limitations of diffusion-based and instruction-following editing methods despite their high-fidelity capabilities?",
+      "answer": "Despite high-fidelity capabilities, diffusion-based and instruction-following editing methods face several key limitations. First, they struggle to maintain fine-grained pixel-level consistency, particularly with real-world product images containing multiple text sections, stylized elements, or logos [S1][S5]. These models often distort or hallucinate text on objects, alter brand logos, or modify product geometry during edits [S2]. Second, while recent generative models optimized for text rendering improve legibility, they still fail to preserve existing on-object text and struggle with small, densely packed text [S1][S5]. Third, these methods suffer from destructive regeneration and limited local attribute control [S3]. Finally, there is a lack of product-centric datasets and benchmarks explicitly targeting brand consistency, making it difficult to diagnose or improve these specific failure modes [S2]. Additionally, extending reinforcement learning frameworks to editing models has been challenging due to the scarcity of suitable reward models for instruction-based editing [S5].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q005",
+      "question": "Is it possible to achieve geometry scoring without using an instruction prompt or passing visual tokens through a language model?",
+      "answer": "Yes, according to the DB-3DME paper [S1][S2], it is possible and even superior to achieve geometry scoring without instructions or a language model. The authors hypothesized that since geometry is a property of the rendered mesh alone (unlike prompt adherence), the instruction text and language model forward pass are unnecessary [S1].\n\nExperimental results confirmed this:\n*   **No Instruction:** Appending the task instruction had no significant effect on performance ($p \\ge 0.12$) across four models, allowing the instruction to be dropped without loss [S2][S3].\n*   **No Language Model:** Removing the language model entirely (using only vision encoder features + a linear head) outperformed settings that processed visual tokens through the frozen language model. Specifically, setting A (vision only) achieved higher Pearson and Exact-Match scores than setting B (LM readout) in every model tested ($p < 0.003$) [S2][S3].\n\nThe authors attribute the drop in performance when adding the language model to the fact that frozen LMs are optimized for next-token prediction, which reorients visual tokens away from the geometric details required by the linear score head [S2].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q006",
+      "question": "How does the proposed annotation pipeline handle comments that express implicit reactions or off-topic remarks to ensure accurate emotional intent labeling?",
+      "answer": "The Video2Reaction paper [S1] addresses implicit reactions and off-topic remarks through a **Two-stage Multi-agent Reaction Annotation Pipeline**. The first stage is critical for rephrasing comments; it interprets contextual meaning to reveal emotional intent that might otherwise be missed. For instance, a comment expressing disappointment about an actor not winning an award is rephased to reflect the underlying positive sentiment regarding the acting itself before labeling [S1]. This step prevents mislabeling implicit sentiments as their literal surface content. The second stage then extracts reaction labels from these rephrased comments using an ensemble of three LLMs with majority voting [S1][S2].\n\nThe pipeline also employs a **dual-blind verification** process where human annotators review a random sample of clips, achieving 86% agreement on LLM-assigned labels compared to only 0.2% for randomly labeled comments, confirming the accuracy of the automated approach [S2]. Unlike other works like [S4] which focus on prompt sensitivity (P1-P3) for classroom engagement without explicit rephrasing stages, Video2Reaction specifically targets the non-stationary nature of social media comments by using this two-stage reasoning to ensure long-term relevance and accurate emotion distribution annotation [S1][S3].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q007",
+      "question": "How are counterfactual pass executions categorized for evaluation purposes?",
+      "answer": "Counterfactual pass executions in [S1] are categorized into two distinct sets based on the magnitude of perturbation applied to the observed kick parameters [S3]. The first set is **local**, generated via small perturbations around the fitted observed parameters, intended to represent execution noise (e.g., slight variations in power or direction) [S3]. The second set is **global**, generated by larger perturbations representing alternative strategic options available to the player [S3].\n\nEvaluation metrics are computed relative to these specific sets:\n*   **Local aggregation** emphasizes how well a pass was executed relative to the fragility of that specific intended pass, using the local counterfactual set [S2].\n*   **Global aggregation** evaluates how the observed choice compares to the broader opportunity set explored by global variants [S2].\n\nThe study explicitly constrained analysis to 512 passes where parameters could be inferred accurately, as evaluation tends to be noisy for passes with inaccurate inferred parameters [S1].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q008",
+      "question": "What unique characteristics distinguish this new benchmark from previous datasets in evaluating MLLMs on construction drawings?",
+      "answer": "DrawingVQA distinguishes itself from previous benchmarks by targeting the unique, practical reasoning required for engineering, specifically on Issued for Construction (IFC) drawings, rather than just academic or declarative knowledge [S1]. Unlike existing datasets that focus on schematic, low-density representations (e.g., simplified floor plans in MM-Vet or mechanical CAD in DesignQA), DrawingVQA evaluates documents integrating geometric complexity, symbolic notation, tabular data, annotations, and discipline-specific text [S1].\n\nKey differences include:\n*   **Reasoning Depth:** Previous benchmarks like MMMU and R-Bench test college/graduate-level exam-style questions on natural images or textbooks, lacking comprehensive multimodal reasoning such as cross-view spatial understanding and detail referencing essential for professional tasks [S1].\n*   **Visual Complexity:** DrawingVQA features the highest visual complexity among engineering benchmarks, whereas others rely on simplified diagrams or photos without domain-level visual grounding [S2].\n*   **Task Scope:** While related works like DrafterBench focus on LLM-based editing of vectorized data, DrawingVQA specifically addresses multi-depth visual-textual reasoning (Perceptual, Contextual, and Expert levels) required for real-world construction documents [S1][S2].\n\nNote: DB-3DME focuses on 3D mesh evaluation (Geometry/Prompt Adherence) rather than construction drawing analysis [S4][S6], making it distinct in domain and task type.",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q009",
+      "question": "Can a model trained exclusively on high-fidelity synthetic data outperform those trained on existing real-world datasets when applied to real satellite imagery?",
+      "answer": "Yes, according to [S1], models trained exclusively on synthetic data can achieve high generalization performance in real-world domains. Specifically, the SatUnreal dataset allows models to bridge the Sim-to-Real gap without exposure to real-world domain shifts during training [S2]. While models trained strictly in-domain (on real datasets like US3D and WHU-Stereo) exhibit the lowest localized error rates on their respective test sets, SatUnreal-trained models demonstrate remarkable structural stability and comparable sub-pixel accuracy when applied to complex real-world satellite imagery distributions [S2]. This suggests that synthetic data can effectively compensate for the scarcity of high-quality real-world training data caused by spatio-temporal mismatches and ground truth inaccuracies in existing benchmarks [S3].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q010",
+      "question": "How does the VQ-VAE enable training-free editing capabilities in this method?",
+      "answer": "The provided sources do not contain information about a \"VQ-VAE\" or how it enables training-free editing capabilities.\n\nSource [S1] mentions that IEA utilizes Variational Autoencoders (VAEs) and diffusion techniques, but describes its approach as involving Supervised Fine-Tuning (SFT), Reinforcement Learning (GRPO), and an enhancement stage with synthetic supervision, rather than being \"training-free\" [S1]. Source [S5] discusses training-free paradigms for navigation using Chain-of-Thought reasoning but does not mention VQ-VAEs or image editing [S5]. Source [S6] details a model trained via SFT and RL for product consistency [S6].\n\nTherefore, the specific mechanism by which a VQ-VAE enables training-free editing in this context is missing from the provided documents.",
+      "correct": 0,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q011",
+      "question": "How does the memory bank diversity loss contribute to model performance in global feature modeling?",
+      "answer": "In MedFG-VQA [S1][S5], the memory bank diversity loss is introduced to prevent learned memory embeddings from collapsing into redundant or overlapping representations. By encouraging memory vectors to remain distinct and informative, this loss ensures that the memory bank captures a richer variety of global low-frequency priors inherent in the data distribution [S6]. This mechanism directly strengthens global structural perception of visual features, which is essential for effective global feature modeling [S1]. The ablation studies confirm that while the model's accuracy is relatively insensitive to the exact fusion coefficient $\\lambda$, the diversity loss remains essential for achieving the best performance (0.6441) and underpins the observed improvements in cross-modal semantic alignment [S1]. Without this regularization, the global priors would lack the necessary richness to effectively enhance feature representations via the Frequency Memory Fusion module [S5].",
+      "correct": 1,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q012",
+      "question": "How does the proposed method improve accuracy compared to RCME on benchmarks that include species absent during training?",
+      "answer": "The provided sources do not contain information about a method called **RCME** or benchmarks involving **species absent during training**.\n\n*   **[S4]** compares Mask R-CNN with ConvNext-v2 and ViTDet on the MS-COCO dataset, noting that ConvNext-v2 has slightly higher mAP but better mAR [S4]. However, it does not mention RCME or species-specific benchmarks.\n*   **[S5]** discusses improvements in medical VQA accuracy using direct answer SFT, but this is unrelated to object detection benchmarks with absent species.\n*   **[S1]** and **[S2]** focus on Structure-from-Motion (SfM) and camera pose estimation, not object detection or species classification.\n\nTherefore, the specific comparison requested cannot be answered from the provided text.",
+      "correct": 0,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q013",
+      "question": "How does the choice of initialization strategy affect convergence speed and final geometric accuracy when reconstructing a target object?",
+      "answer": "The provided sources do not contain information regarding how initialization strategies affect convergence speed or final geometric accuracy.\n\nSource [S4] discusses metric scale recalibration and ground truth cross-validation for ORBIT++ but does not mention specific initialization strategies or their impact on convergence metrics [S4]. Source [S5] describes motion adaptive adjustments and boundary conditions for CaT-GS to handle drastic motion, but it does not analyze the effects of different initialization strategies on convergence speed or accuracy [S5]. Source [S6] details a 3-phase training strategy involving ElasticSelector activation timing, which relates to training progression rather than geometric initialization [S6]. Sources [S1], [S2], and [S3] focus on test-time adaptation parameters, adapter reduction factors, perturbation numbers, and inverse design for mirror illusion art, respectively, without addressing initialization strategies in the context of reconstruction convergence [S1][S2][S3].\n\nTherefore, based on the provided text, it is not possible to answer how the choice of initialization strategy affects these specific metrics.",
+      "correct": 0,
+      "faithful": 1
+    },
+    {
+      "mode": "dense",
+      "id": "q014",
+      "question": "How are residual annotation errors in the cleaned VOC2012 dataset categorized after applying the detection pipeline?",
+      "answer": "In the cleaned VOC2012 dataset, residual annotation errors detected by the SimiFeat pipeline are manually inspected and categorized into five groups [S1]:\n\n1.  **Mislabel**: The assigned class label is incorrect while the box position is plausible.\n2.  **Badly located**: The bounding box fails to tightly enclose the object.\n3.  **Truncated or covered (but correct)**: The object is partially visible, yet the annotation remains valid.\n4.  **Correct**: The annotation is correct, and the object is clearly identifiable.\n5.  **Others**: Includes remaining cases such as empty boxes and unlisted objects that do not fit the previous categories [S1].\n\nThe study notes that despite quality control, residual errors persist, with most detections corresponding to truncated or occluded objects [S1][S2]. Additionally, a significant portion of detected corruptions originated from the \"_Don't Care_\" class, which can introduce ambiguity difficult to distinguish from true labeling errors [S2].",
+      "correct": 1,
+      "faithful": 1
+    }
+  ]
+}
